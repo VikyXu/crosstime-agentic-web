@@ -1,0 +1,6 @@
+CrossTime AI Agentic Web Demo
+Copyright 2026 CrossTime AI / PROFES TECHNOLOGY DMCC
+
+This product includes the Open Agentic Web browser runtime from cognizant-ai-labs/agentic-web
+(commit c108374), derived from nsdeploy, licensed under Apache License 2.0.
+See runtime/LICENSE.txt and runtime/README.md for upstream attribution.

@@ -1,0 +1,81 @@
+{
+  "brand": "CrossTime AI",
+  "networks": [
+    {
+      "name": "crosstime_planner",
+      "front_man": "coordinator",
+      "hocon": "./crosstime_planner.network.json",
+      "description": "Plan fair cross-timezone meetings, calculate shared working hours, and check daylight saving changes.",
+      "tags": [
+        "timezone",
+        "meeting-planning",
+        "fairness",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Find the fairest time for my current team.",
+        "How will daylight saving changes affect our recurring meeting?",
+        "Who takes on the late-night hours, and how should we rotate?",
+        "Book this meeting in everyone's calendar."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no partner networks. Other sites may read its public timezone actions through the bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "crosstime_planner",
+    "front_man": "coordinator",
+    "available": false,
+    "reason": "This static site runs its agent network in the browser."
+  },
+  "theme": {
+    "primary": "#a78bfa"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "crosstime_planner",
+        "front_man": "coordinator",
+        "aliases": [
+          "crosstime_planner",
+          "coordinator"
+        ],
+        "url": "crosstime_planner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "resolve_cities",
+      "convert_time",
+      "find_overlap",
+      "check_dst"
+    ]
+  }
+}

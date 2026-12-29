@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c18">
+<meta name="description" content="CrossTime AI finds fair meeting times across the world. Three browser-based agents, real timezone calculations, no account required.">
+<title>CrossTime AI — A better time, for everyone</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<header class="topbar wrap">
+ <a class="brand" href="./" aria-label="CrossTime AI home"><img src="./favicon.svg" alt="" width="36" height="36"><span>CrossTime <b>AI</b></span></a>
+ <nav aria-label="Main navigation"><a class="active" href="#planner">Planner</a><a href="#agents">AI team</a><a href="#about">Open web</a></nav>
+ <div class="top-actions">
+  <button class="ghost small" id="open-protocol" aria-controls="protocol-dialog" aria-haspopup="dialog"><span class="live-dot"></span><span>Protocol</span></button>
+  <button class="secondary small" id="open-byok" aria-controls="byok-dialog" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6 0 2 2"/></svg><span id="byok-label">AI settings</span></button>
+ </div>
+</header>
+
+<main class="wrap" id="planner">
+ <section class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow"><span class="live-dot"></span> YOUR WORLD, IN SYNC</div>
+   <h1>Different time zones.<br><span>One perfect moment.</span></h1>
+   <p>Find a meeting time that works for your team—and feels fair to everyone.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg viewBox="0 0 420 210" fill="none">
+    <defs>
+     <radialGradient id="globe" cx=".32" cy=".24" r=".85"><stop stop-color="#8e78ff"/><stop offset=".45" stop-color="#4940a8"/><stop offset="1" stop-color="#171b49"/></radialGradient>
+     <linearGradient id="orbit" x1="40" y1="170" x2="380" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#7565ed" stop-opacity=".1"/><stop offset=".5" stop-color="#c6b8ff"/><stop offset="1" stop-color="#6ce6d0" stop-opacity=".4"/></linearGradient>
+     <linearGradient id="clock" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c7bcff"/></linearGradient>
+     <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#050510" flood-opacity=".6"/></filter>
+     <clipPath id="clip"><circle cx="219" cy="105" r="78"/></clipPath>
+    </defs>
+    <circle cx="219" cy="105" r="96" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="2 7"/>
+    <g stroke="#fff" fill="#fff"><circle cx="76" cy="47" r="1.5" opacity=".6"/><circle cx="360" cy="149" r="2" opacity=".6"/><circle cx="320" cy="25" r="1.2"/><circle cx="120" cy="180" r="1.3" opacity=".5"/><path d="M365 66v12m-6-6h12" stroke="#c9eff7" opacity=".7"/></g>
+    <circle cx="219" cy="105" r="78" fill="url(#globe)"/>
+    <g clip-path="url(#clip)">
+     <g fill="#b5a7ff" opacity=".38"><path d="m172 42 17-12 22 3 4 15-15 8-8 14-17-3-12 11-15-8 4-17z"/><path d="m158 91 18-8 16 10-2 16-13 10-5 20-12 10-5-23-12-15z"/><path d="m226 65 19-14 28 6 19 18-8 13-19-2-8 13-18-4-11-12z"/><path d="m220 107 23-5 18 13-7 20-15 9-8 23-10-5 1-24-13-15z"/><path d="m265 143 18-8 17 10-8 16-23 1z"/></g>
+     <g stroke="#e0d9ff" opacity=".25"><ellipse cx="219" cy="105" rx="34" ry="78"/><ellipse cx="219" cy="105" rx="64" ry="78"/><path d="M141 105h156M153 65h132M153 145h132"/></g>
+    </g>
+    <ellipse cx="219" cy="108" rx="151" ry="43" transform="rotate(-19 219 108)" stroke="url(#orbit)" stroke-width="1.8"/>
+    <circle cx="80" cy="139" r="7" fill="#7cebd0"/><circle cx="80" cy="139" r="13" stroke="#7cebd0" opacity=".3"/>
+    <g filter="url(#shadow)"><circle cx="300" cy="65" r="37" fill="url(#clock)"/><circle cx="300" cy="65" r="29" stroke="#8d7bd7" stroke-opacity=".45"/><path d="M300 46v20l14 9" stroke="#393071" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="66" r="3.5" fill="#393071"/></g>
+    <g filter="url(#shadow)"><rect x="91" y="53" width="76" height="34" rx="14" fill="#252044" stroke="#6e60ad"/><circle cx="108" cy="70" r="4" fill="#ffd28d"/><path d="M119 70h34" stroke="#e0d9ff" stroke-width="4" stroke-linecap="round"/></g>
+    <g filter="url(#shadow)"><circle cx="318" cy="153" r="22" fill="#79e6cb"/><path d="m308 153 7 7 13-15" stroke="#123d3b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+   </svg>
+  </div>
+ </section>
+
+ <section class="presets" aria-label="Quick scenarios">
+  <span class="presets-label">Try a scenario</span>
+  <div class="preset-list">
+   <button class="preset active" data-preset="launch" aria-pressed="true"><span class="preset-icon violet"><svg viewBox="0 0 24 24"><path d="M5 15c-1-5 5-11 14-11 0 9-6 15-11 14l-3-3Z"/><path d="m5 15-2 6 6-2M9 9l-5 1-2 4 5 1m8 0-1 5-4 2-1-5"/><circle cx="15" cy="9" r="1.5"/></svg></span><span><strong>Global launch</strong><small>SF · London · Dubai · Tokyo</small></span></button>
+   <button class="preset" data-preset="standup" aria-pressed="false"><span class="preset-icon mint"><svg viewBox="0 0 24 24"><path d="M5 8h11v7a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8Z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2M8 3v2m5-2v2"/></svg></span><span><strong>EU–US–Asia standup</strong><small>New York · Berlin · Singapore</small></span></button>
+   <button class="preset" data-preset="dst" aria-pressed="false"><span class="preset-icon gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span><span><strong>DST alert week</strong><small>Toronto · London · Sydney</small></span></button>
+   <button class="preset" data-preset="atlantic" aria-pressed="false"><span class="preset-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></svg></span><span><strong>Atlantic team sync</strong><small>New York · London · Lisbon</small></span></button>
+  </div>
+ </section>
+
+ <div class="workspace">
+  <aside class="card controls" id="controls" aria-labelledby="team-title">
+   <div class="card-heading"><h2 id="team-title">Your team</h2><span class="count" id="city-count">4 cities</span></div>
+   <div id="city-list" class="city-list"></div>
+   <div class="add-city">
+    <button id="add-city" class="add-city-btn" aria-expanded="false" aria-controls="city-picker"><span>＋</span> Add a city</button>
+    <div id="city-picker" class="city-picker" hidden>
+     <input id="city-search" type="search" placeholder="City, country, or airport" aria-label="Search cities" autocomplete="off">
+     <div id="city-options" class="city-options"></div>
+    </div>
+   </div>
+   <div class="divider"></div>
+   <div class="field"><label for="date">Meeting date</label><input id="date" type="date" min="1900-01-01" max="2100-12-31"></div>
+   <fieldset class="field"><legend>Duration</legend><div class="segmented" id="duration">
+    <button data-duration="30" aria-pressed="false">30 min</button><button data-duration="45" aria-pressed="false">45 min</button><button data-duration="60" class="active" aria-pressed="true">60 min</button>
+   </div></fieldset>
+   <div class="field"><label id="hours-label">Working hours</label><div class="hours" role="group" aria-labelledby="hours-label"><select id="work-start" aria-label="Working hours start"></select><span>to</span><select id="work-end" aria-label="Working hours end"></select></div></div>
+   <p class="local-note"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Calculated privately in your browser</p>
+  </aside>
+
+  <div class="main-column">
+   <section class="card timeline-card" aria-labelledby="timeline-title">
+    <div class="card-heading timeline-heading">
+     <div><div class="kicker" id="date-kicker">WORLD TIMELINE</div><h2 id="timeline-title">Where your days meet</h2></div>
+     <span class="overlap-status" id="overlap-status"></span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="timeline-foot">
+     <div class="legend"><span><i class="work"></i>Working</span><span><i class="edge"></i>Early / late</span><span><i class="sleep"></i>Night</span><span><i class="overlap"></i><span id="legend-overlap">Shared hours</span></span></div>
+     <span class="hint">Click or tap to explore</span>
+    </div>
+    <div class="hover-readout" id="hover-readout" aria-live="off"></div>
+   </section>
+
+   <section id="dst-banner" class="dst-banner" aria-live="polite"></section>
+
+   <div class="results-grid">
+    <section class="card fairness-card" aria-labelledby="fairness-title">
+     <div class="card-heading"><h2 id="fairness-title">Fairness check</h2><span class="badge" id="fairness-badge"></span></div>
+     <div class="fairness-top">
+      <div class="score-ring" id="score-ring" role="img"><div><strong id="score">—</strong><span>/ 100</span></div></div>
+      <div class="selected-copy"><span class="muted">Selected meeting</span><div class="selected-time" id="selected-time">—</div><p id="fairness-text"></p></div>
+     </div>
+     <div class="time-pills" id="time-pills"></div>
+     <p class="rotation-note" id="rotation-note"></p>
+     <div class="meeting-actions"><button class="secondary small" id="download-calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-9 3v4m-2-2h4"/></svg>Add to calendar</button><button class="ghost small" id="copy-plan">Copy details</button></div>
+    </section>
+    <section class="card candidates-card" aria-labelledby="candidates-title">
+     <div class="card-heading"><h2 id="candidates-title">Best moments</h2><span class="muted small-text">Top 3</span></div>
+     <div id="candidates" class="candidates"></div>
+    </section>
+   </div>
+  </div>
+ </div>
+
+ <section class="card agent-card" id="agents" aria-labelledby="agents-title">
+  <div class="agent-heading">
+   <div class="agent-title"><span class="agent-symbol"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/><path d="m20 2 .6 1.4L22 4l-1.4.6L20 6l-.6-1.4L18 4l1.4-.6L20 2Z"/></svg></span><div><h2 id="agents-title">Meet your planning team</h2><p>Three specialists. One thoughtful recommendation.</p></div></div>
+   <button class="mode-pill" id="mode-pill" aria-controls="byok-dialog"><span class="live-dot"></span><span id="mode-text">Ready · no key needed</span></button>
+  </div>
+  <div class="agents-body">
+   <div class="conversation">
+    <div class="agent-flow" aria-label="Agent network">
+     <div class="agent-node" data-agent="coordinator"><span class="agent-avatar violet">✦</span><div><strong>Coordinator</strong><small>Brings it together</small></div></div>
+     <span class="flow-arrow" aria-hidden="true">›</span>
+     <div class="agent-node" data-agent="timezone_expert"><span class="agent-avatar mint">◷</span><div><strong>Time expert</strong><small>Zones &amp; clock changes</small></div></div>
+     <span class="flow-arrow" aria-hidden="true">›</span>
+     <div class="agent-node" data-agent="fairness_advisor"><span class="agent-avatar gold">⚖</span><div><strong>Fairness advisor</strong><small>Looks out for everyone</small></div></div>
+    </div>
+    <div class="agent-answer" id="agent-answer" role="log" aria-live="polite"><div class="answer-placeholder"><strong>Let’s find your team’s best time.</strong><p>Choose a question below, or tell us where your teammates are.</p></div></div>
+    <div class="prompts">
+     <button data-prompt="plan">✦ Find our fairest time</button>
+     <button data-prompt="dst">☀ Check clock changes</button>
+     <button data-prompt="fairness">⚖ Who stays up late?</button>
+     <button data-prompt="convert">◷ Convert selected time</button>
+    </div>
+    <form id="chat-form" class="chat-form">
+     <input id="chat-input" data-agent-check="input" aria-label="Ask your planning team" placeholder="Ask about Paris, New York, and Seoul…" maxlength="1000" autocomplete="off">
+     <button id="chat-send" data-agent-check="send" class="primary" type="submit" aria-label="Send message"><span>Plan</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </form>
+   </div>
+   <div class="trace-panel">
+    <details id="trace-details" open>
+     <summary><span>Agent execution trace</span><span id="trace-count">Live</span></summary>
+     <div id="trace-list" class="trace-list">
+      <div class="trace-empty"><div class="trace-empty-icon">↗</div><strong>See every step</strong><p>Follow the handoffs and verified results as your team plans.</p></div>
+     </div>
+    </details>
+   </div>
+  </div>
+ </section>
+
+ <section class="about" id="about">
+  <div><span class="kicker">BUILT FOR THE OPEN AGENTIC WEB</span><h2>Your agents. Any assistant.</h2><p>CrossTime publishes an open agent network that other assistants can discover and use.</p></div>
+  <div class="about-actions"><button class="secondary" id="about-protocol">Explore the protocol ↗</button><a class="ghost button" href="./LICENSE" target="_blank" rel="noopener">Apache 2.0</a></div>
+ </section>
+ <footer><span>CrossTime AI · Independent open-source demo</span><span>Runs in your browser · No account needed</span></footer>
+</main>
+
+<aside id="byok-dialog" class="drawer settings-drawer" aria-labelledby="byok-title" hidden>
+ <div class="drawer-head"><div><span class="kicker">OPTIONAL</span><h2 id="byok-title">Connect your AI</h2></div><button class="icon-btn close-dialog" aria-label="Close AI settings">×</button></div>
+ <p class="drawer-intro">Use your own model for flexible conversations. The full planner always works without a key.</p>
+ <form id="byok-form">
+  <div class="field"><label for="provider">Provider</label><select id="provider"><option value="otari">Otari</option><option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="custom">Custom OpenAI-compatible</option></select></div>
+  <div class="field"><label for="byok-endpoint">API endpoint</label><input id="byok-endpoint" type="url" required value="https://api.otari.ai/api/v1" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="byok-model">Model</label><input id="byok-model" required value="alibaba/qwen3.8-flash" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="byok-key">API key</label><input id="byok-key" data-agent-check="key" type="password" required autocomplete="off" spellcheck="false" placeholder="Paste your API key"></div>
+  <p class="privacy-box">Stored only for this browser tab's session. Your key is sent directly to the endpoint you choose. Your provider may charge for live requests.</p>
+  <p id="byok-error" class="form-error" role="alert"></p>
+  <button class="primary full" id="byok-save" data-agent-check="key-save" type="submit">Save and use my AI</button>
+  <button class="secondary full" id="byok-clear" type="button">Switch to local mode</button>
+ </form>
+</aside>
+
+<dialog id="protocol-dialog" class="modal" aria-labelledby="protocol-title">
+ <div class="drawer-head"><div><span class="kicker">OPEN AGENTIC WEB</span><h2 id="protocol-title">Protocol inspector</h2></div><button class="icon-btn close-dialog" aria-label="Close protocol inspector">×</button></div>
+ <p class="drawer-intro">Public, read-only capabilities published by this site. Other assistants can discover the same network.</p>
+ <div id="protocol-status" class="protocol-status">Loading…</div>
+ <div class="protocol-links"><a href="/agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json ↗</a><a href="/crosstime_planner.network.json" target="_blank" rel="noopener">crosstime_planner.network.json ↗</a></div>
+ <div class="inspector-tabs" role="tablist" aria-label="Protocol documents"><button role="tab" data-doc="manifest" aria-selected="true" class="active">Manifest</button><button role="tab" data-doc="network" aria-selected="false">Agent network</button><button role="tab" data-doc="actions" aria-selected="false">Live actions</button></div>
+ <div id="protocol-content" role="tabpanel"></div>
+</dialog>
+<dialog id="dst-dialog" class="modal" aria-labelledby="dst-title">
+ <div class="drawer-head"><div><span class="kicker">DAYLIGHT SAVING TIME</span><h2 id="dst-title">When the clocks change</h2></div><button class="icon-btn close-dialog" aria-label="Close clock changes">×</button></div>
+ <div id="dst-content"></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+qa-screenshots/
+conformance-report.txt
+node_modules/
+.DS_Store
