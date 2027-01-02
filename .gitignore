@@ -2,3 +2,15 @@ qa-screenshots/
 conformance-report.txt
 node_modules/
 .DS_Store
+
+# Signing keys & service account credentials
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*service-account*.json
+
+# Environment files
+.env*
+!.env.example
